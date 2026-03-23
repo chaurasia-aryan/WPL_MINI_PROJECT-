@@ -1,0 +1,31 @@
+{
+  "expenses": [
+    {
+      "id": 101,
+      "userId": 1,
+      "amount": 500,
+      "category": "Food",
+      "date": "2026-03-23",
+      "description": "Lunch",
+      "paymentMethod": "Cash"
+    },
+    {
+      "id": 102,
+      "userId": 1,
+      "amount": 2500,
+      "category": "Shopping",
+      "date": "2026-03-22",
+      "description": "Shoes",
+      "paymentMethod": "Credit Card"
+    },
+    {
+      "id": 103,
+      "userId": 1,
+      "amount": 100,
+      "category": "Travel",
+      "date": "2026-03-21",
+      "description": "Bus ticket",
+      "paymentMethod": "Cash"
+    }
+  ]
+}
