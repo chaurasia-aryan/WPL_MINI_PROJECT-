@@ -197,3 +197,95 @@ input::placeholder, select::placeholder, textarea::placeholder {
     text-align: center;
     display: none;
 }
+
+/* Premium Split Auth Layout */
+.auth-split-card {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    background: var(--surface-solid);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.auth-form-side {
+    flex: 1;
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-illustration-side {
+    flex: 1;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+}
+
+.auth-illustration-side::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(0,0,0,0.15) 0%, transparent 40%);
+}
+
+.auth-illustration-side h2 {
+    color: white;
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+    z-index: 1;
+}
+
+.auth-illustration-side p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    max-width: 80%;
+    z-index: 1;
+    line-height: 1.6;
+}
+
+.auth-illustration-icon {
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    z-index: 1;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+}
+
+.auth-illustration-icon svg {
+    width: 60px;
+    height: 60px;
+    fill: white;
+}
+
+@media (max-width: 768px) {
+    .auth-split-card {
+        flex-direction: column;
+        max-width: 440px;
+    }
+    .auth-form-side {
+        padding: 2.5rem 2rem;
+    }
+    .auth-illustration-side {
+        display: none;
+    }
+}

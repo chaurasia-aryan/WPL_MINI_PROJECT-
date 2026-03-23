@@ -6,41 +6,59 @@
     <title>Register | Expense Tracker</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <div class="auth-container">
-        <div class="auth-card">
-            <div class="auth-header">
-                <div class="auth-logo">ET</div>
-                <h1>Create Account</h1>
-                <p>Start tracking your expenses today</p>
+        <button id="theme-toggle" class="btn-icon" style="position: absolute; top: 1rem; right: 1rem;" title="Toggle Theme">
+            <svg viewBox="0 0 24 24"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+        </button>
+        
+        <div class="auth-split-card">
+            <div class="auth-illustration-side">
+                <div class="auth-illustration-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                </div>
+                <h2>Start Your Journey</h2>
+                <p>Join thousands of users organizing their personal expenses with our intuitive tracking tools and analytics.</p>
             </div>
-            
-            <div id="register-error" class="auth-error"></div>
-            
-            <form id="register-form">
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" placeholder="John Doe" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" placeholder="john@example.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="••••••••" required>
-                </div>
-                <div class="form-group">
-                    <label for="confirm-password">Confirm Password</label>
-                    <input type="password" id="confirm-password" placeholder="••••••••" required>
+            <div class="auth-form-side">
+                <div class="auth-header" style="text-align: left;">
+                    <div class="auth-logo" style="margin-bottom: 1rem;">ET</div>
+                    <h1 style="font-size: 1.75rem;">Create Account</h1>
+                    <p>Start tracking your expenses today</p>
                 </div>
                 
-                <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
-            </form>
-            
-            <div class="auth-footer">
-                Already have an account? <a href="login.html">Log in</a>
+                <div id="register-error" class="auth-error"></div>
+                
+                <form id="register-form">
+                    <div class="form-group mb-2">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group mb-2" style="flex: 1;">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-group mb-2" style="flex: 1;">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block mt-3" style="padding: 0.85rem;">Create Account</button>
+                </form>
+                
+                <div class="auth-footer" style="text-align: left; margin-top: 1.5rem;">
+                    Already have an account? <a href="login.html">Log in here</a>
+                </div>
             </div>
         </div>
     </div>

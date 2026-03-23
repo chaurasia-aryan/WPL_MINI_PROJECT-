@@ -14,6 +14,8 @@
         .progress-bg { background: var(--border); border-radius: var(--radius-full); height: 8px; overflow: hidden; }
         .progress-fill { height: 100%; border-radius: var(--radius-full); transition: width 1s ease-in-out; }
     </style>
+    <script src="js/theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <div class="app-container">
@@ -68,6 +70,9 @@
                     <p class="text-muted">A quick overview of your expense history</p>
                 </div>
                 <div class="user-profile">
+                    <button id="theme-toggle" class="btn-icon" style="margin-right: 0.5rem;" title="Toggle Theme">
+                        <svg viewBox="0 0 24 24"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+                    </button>
                     <div class="user-info">
                         <span class="user-name">Loading...</span>
                         <span class="user-role">Member</span>

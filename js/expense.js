@@ -3,7 +3,7 @@
  */
 
 const ExpenseApp = {
-    budget: 50000, // Hardcoded budget constraint
+    get budget() { return Storage.getBudget(); },
 
     init() {
         this.form = document.getElementById('add-expense-form');
@@ -31,6 +31,7 @@ const ExpenseApp = {
         }
 
         this.updateUI();
+        Storage.updateBudgetTint();
     },
 
     updateUI() {
@@ -63,6 +64,10 @@ const ExpenseApp = {
         this.monthEl.textContent = Storage.formatCurrency(monthTotal);
         
         this.budgetEl.textContent = Storage.formatCurrency(remaining);
+        
+        const limitText = document.getElementById('budget-limit-text');
+        if(limitText) limitText.textContent = `(${Storage.formatCurrency(this.budget)} limit)`;
+
         if (remaining < 0) {
             this.budgetEl.classList.remove('text-success');
             this.budgetEl.classList.add('text-danger');
@@ -121,21 +126,62 @@ const ExpenseApp = {
             paymentMethod: this.methodSelect.value
         };
 
+        // Shared calc variables
+        const today = new Date().toISOString().split('T')[0];
+        const thisMonth = today.substring(0, 7);
+        const currentBudget = this.budget;
+
+        // Calculate current monthly spend before adding
+        const existing = Storage.getUserExpenses();
+        let alreadySpent = 0;
+        existing.forEach(exp => {
+            if (exp.date && exp.date.startsWith(thisMonth)) alreadySpent += parseFloat(exp.amount) || 0;
+        });
+
+        // Hard block: never allow going over the budget
+        if (alreadySpent + data.amount > currentBudget) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Budget Limit Exceeded!',
+                html: `Adding <b>${Storage.formatCurrency(data.amount)}</b> would exceed your monthly budget of <b>${Storage.formatCurrency(currentBudget)}</b>.<br><br>Remaining allowance: <b>${Storage.formatCurrency(currentBudget - alreadySpent)}</b>.`,
+                confirmButtonColor: '#6366f1'
+            });
+            return; // Stop here — do not save
+        }
+
         Storage.addExpense(data);
-        
-        // Reset specific fields
+
+        // Budget threshold toast alerts
+        const newTotal = alreadySpent + data.amount;
+        const thresholds = [0.5, 0.75, 0.9, 1.0];
+        for (let i = thresholds.length - 1; i >= 0; i--) {
+            const threshold = thresholds[i];
+            const limitAmt = currentBudget * threshold;
+            if (newTotal >= limitAmt && alreadySpent < limitAmt) {
+                if (threshold === 1.0) {
+                    Storage.showToast(`Warning! You have reached 100% of your ${Storage.formatCurrency(currentBudget)} budget.`, 'danger');
+                } else {
+                    Storage.showToast(`Heads up! You have reached ${threshold * 100}% of your monthly budget.`, 'warning');
+                }
+                break;
+            }
+        }
+
+        // Reset form fields
         this.amountInput.value = '';
         this.descInput.value = '';
         this.categorySelect.selectedIndex = 0;
-        
-        // Update dashboard
+
+        // Refresh UI and background gradient
         this.updateUI();
+        Storage.updateBudgetTint();
     },
 
     deleteExpense(id) {
         if(confirm('Are you sure you want to delete this expense?')) {
             Storage.deleteExpense(id);
             this.updateUI();
+            Storage.updateBudgetTint();
         }
     }
 };
