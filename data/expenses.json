@@ -1,31 +1,20 @@
 {
   "expenses": [
-    {
-      "id": 101,
-      "userId": 1,
-      "amount": 500,
-      "category": "Food",
-      "date": "2026-03-23",
-      "description": "Lunch",
-      "paymentMethod": "Cash"
-    },
-    {
-      "id": 102,
-      "userId": 1,
-      "amount": 2500,
-      "category": "Shopping",
-      "date": "2026-03-22",
-      "description": "Shoes",
-      "paymentMethod": "Credit Card"
-    },
-    {
-      "id": 103,
-      "userId": 1,
-      "amount": 100,
-      "category": "Travel",
-      "date": "2026-03-21",
-      "description": "Bus ticket",
-      "paymentMethod": "Cash"
-    }
+    { "id": "exp_101", "userId": 1, "amount": 1500, "category": "Food", "date": "2025-12-05", "description": "Supermarket Groceries", "paymentMethod": "Credit Card" },
+    { "id": "exp_102", "userId": 1, "amount": 5000, "category": "Shopping", "date": "2025-12-12", "description": "Winter Clothes", "paymentMethod": "UPI" },
+    { "id": "exp_103", "userId": 1, "amount": 800, "category": "Travel", "date": "2025-12-20", "description": "Uber Ride", "paymentMethod": "Cash" },
+    { "id": "exp_104", "userId": 1, "amount": 2500, "category": "Bills", "date": "2025-12-28", "description": "Electricity Bill", "paymentMethod": "Debit Card" },
+    { "id": "exp_201", "userId": 1, "amount": 2000, "category": "Food", "date": "2026-01-05", "description": "New Year Dinner", "paymentMethod": "Credit Card" },
+    { "id": "exp_202", "userId": 1, "amount": 4000, "category": "Shopping", "date": "2026-01-12", "description": "Electronics", "paymentMethod": "Debit Card" },
+    { "id": "exp_203", "userId": 1, "amount": 1200, "category": "Travel", "date": "2026-01-20", "description": "Train Tickets", "paymentMethod": "UPI" },
+    { "id": "exp_204", "userId": 1, "amount": 3000, "category": "Bills", "date": "2026-01-28", "description": "Internet Bill", "paymentMethod": "Credit Card" },
+    { "id": "exp_301", "userId": 1, "amount": 1800, "category": "Food", "date": "2026-02-05", "description": "Groceries", "paymentMethod": "Cash" },
+    { "id": "exp_302", "userId": 1, "amount": 6000, "category": "Shopping", "date": "2026-02-12", "description": "Sneakers", "paymentMethod": "Credit Card" },
+    { "id": "exp_303", "userId": 1, "amount": 900, "category": "Travel", "date": "2026-02-20", "description": "Bus Pass", "paymentMethod": "UPI" },
+    { "id": "exp_304", "userId": 1, "amount": 2000, "category": "Bills", "date": "2026-02-28", "description": "Water Bill", "paymentMethod": "Debit Card" },
+    { "id": "exp_401", "userId": 1, "amount": 2200, "category": "Food", "date": "2026-03-05", "description": "Restaurant", "paymentMethod": "Credit Card" },
+    { "id": "exp_402", "userId": 1, "amount": 3000, "category": "Shopping", "date": "2026-03-12", "description": "Books", "paymentMethod": "UPI" },
+    { "id": "exp_403", "userId": 1, "amount": 1500, "category": "Travel", "date": "2026-03-20", "description": "Flight booking fee", "paymentMethod": "Credit Card" },
+    { "id": "exp_404", "userId": 1, "amount": 3500, "category": "Bills", "date": "2026-03-28", "description": "Phone & Netflix", "paymentMethod": "Credit Card" }
   ]
 }

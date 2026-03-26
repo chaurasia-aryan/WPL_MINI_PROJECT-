@@ -19,6 +19,25 @@ const Settings = {
         if(this.btnDelete) {
             this.btnDelete.addEventListener('click', () => this.deleteAccount());
         }
+
+        this.budgetInput = document.getElementById('budget-input');
+        this.btnSaveBudget = document.getElementById('btn-save-budget');
+        if(this.budgetInput) {
+            this.budgetInput.value = Storage.getBudget();
+        }
+        if(this.btnSaveBudget) {
+            this.btnSaveBudget.addEventListener('click', () => this.saveBudget());
+        }
+    },
+
+    saveBudget() {
+        const val = parseFloat(this.budgetInput.value);
+        if (isNaN(val) || val <= 0) {
+            Storage.showToast('Please enter a valid budget amount.', 'danger');
+            return;
+        }
+        Storage.setBudget(val);
+        Storage.showToast(`Your monthly budget limit has been updated to ${Storage.formatCurrency(val)}.`, 'success');
     },
 
     exportCSV() {
